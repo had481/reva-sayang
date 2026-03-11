@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Cinta Aku Kamu</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #loveBtn {
+    padding: 25px 50px;
+    font-size: 26px;
+    background-color: #ff416c;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff416c;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #loveBtn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 40px #ff6f91;
+  }
+
+  #message {
+    margin-top: 40px;
+    font-size: 28px;
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: floatHeart 3s linear forwards;
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-500px) scale(2); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<button id="loveBtn" onclick="showMessage()">🌹Klik ya sayang 🌹</button>
+<div id="message">
+  Aku nggak pernah nyesel ketemu kamu, setiap detik sama kamu tuh berasa ajaib.<br>
+  Aku pengen kamu tau, kamu bikin aku ketawa walau hari aku paling gila sekalipun.<br>
+  Aku suka caramu bikin aku merasa paling spesial di dunia ini, cuma aku sama kamu.<br>
+  Aku nggak butuh dunia lain, karena dunia aku lengkap kalau ada kamu.<br>
+  Aku janji, aku bakal selalu ada buat kamu, nggak peduli apapun yang terjadi.
+</div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  function showMessage() {
+    const msg = document.getElementById('message');
+    msg.style.display = 'block';
+    // bikin 10 hati terbang
+    for(let i=0; i<10; i++){
+      setTimeout(createHeart, i * 200);
+    }
+  }
+</script>
+
+</body>
+</html>
